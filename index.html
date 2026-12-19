@@ -672,5 +672,16 @@
 
   </div>
 
+<script>
+  // ZIP 配布のダウンロード数を GA で数える（イベント名 tool_download、tool_name に ZIP 名）
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href$=".zip"]');
+    if (!a || typeof gtag !== 'function') return;
+    gtag('event', 'tool_download', {
+      tool_name: a.href.split('/').pop().replace(/\.zip$/, ''),
+      link_url: a.href
+    });
+  });
+</script>
 
 </body></html>
