@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse Voice Autoplay スマホ版 手順書</title>
+<style>
+  :root { --bg: #f5f7fb; --card: #fff; --ink: #1d2330; --sub: #5b6477; --line: #dfe4ee; --blue: #0a5fe0; --tint: #e8f0ff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #11141b; --card: #1b202b; --ink: #eceff6; --sub: #a5aec0; --line: #323a4a; --blue: #6ea8ff; --tint: #1c2a44; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px 16px 56px; background: var(--bg); color: var(--ink);
+    font: 16px/1.75 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; overflow-wrap: anywhere; }
+  main { max-width: 640px; margin: 0 auto; }
+  h1 { margin: 0; font-size: 24px; line-height: 1.4; }
+  h2 { margin: 40px 0 12px; font-size: 19px; line-height: 1.5; }
+  p { margin: 8px 0; }
+  a { color: var(--blue); }
+  ul, ol { margin: 8px 0; padding-left: 1.5em; }
+  li { margin: 6px 0; }
+  .sub { color: var(--sub); font-size: 14px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin: 12px 0; }
+  .step h3 { margin: 0 0 4px; font-size: 17px; line-height: 1.5; }
+  .ok { margin-top: 12px; padding: 8px 12px; border-radius: 8px; background: var(--tint); font-size: 15px; }
+  button, a.button { display: block; width: 100%; min-height: 52px; margin: 12px 0 4px; padding: 12px; border: 0; border-radius: 12px;
+    background: #0a5fe0; color: #fff; font: inherit; font-weight: 700; text-align: center; text-decoration: none; }
+  details { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+  summary { padding: 10px 0; line-height: 1.5; font-weight: 700; cursor: pointer; }
+  textarea { width: 100%; height: 88px; margin-top: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--bg); color: var(--sub); font: 12px/1.5 monospace; }
+  code { padding: 1px 6px; border-radius: 5px; background: var(--tint); font-size: .92em; }
+  dt { margin-top: 18px; font-weight: 700; }
+  dd { margin: 4px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Muse Voice Autoplay スマホ版</h1>
+  <p class="sub">手順書 ／ バージョン 0.11.1 ／ Android 用</p>
+  <p>Muse（muse.ai）のチャットで、返事に付いてきた音声や動画を自動で再生します。複数あるときは、上から1つずつ順番に再生します。</p>
+
+  <h2>必要なもの</h2>
+  <ul>
+    <li>Android のスマホ（iPhone では使えません）</li>
+    <li>Firefox（ブラウザ。無料）</li>
+    <li>Tampermonkey（Firefox に入れる拡張機能。無料）</li>
+  </ul>
+  <p>Muse の公式アプリでは動きません。<strong>Firefox で muse.ai を開いて</strong>使います。</p>
+
+  <h2>使えるようにする</h2>
+
+  <section class="step">
+    <h3>1. Firefox を入れる</h3>
+    <p>Google Play で「Firefox」を探してインストールします。もう入っていれば次へ進んでください。</p>
+  </section>
+
+  <section class="step">
+    <h3>2. Tampermonkey を追加する</h3>
+    <ol>
+      <li><strong>Firefox で</strong>次のページを開きます。<br><a href="https://addons.mozilla.org/firefox/addon/tampermonkey/">addons.mozilla.org/firefox/addon/tampermonkey/</a></li>
+      <li>追加のボタンを押し、確認が出たら許可します。</li>
+    </ol>
+    <p class="sub">Firefox のメニュー（︙）の「拡張機能」（「アドオン」と出る版もあります）から探して追加しても同じです。</p>
+    <p class="ok">メニューの拡張機能の一覧に Tampermonkey があれば完了です。</p>
+  </section>
+
+  <section class="step">
+    <h3>3. スクリプトを入れる</h3>
+    <a class="button" href="https://ichinoji-maruichi.github.io/miniapp/muse-voice-autoplay.user.js">スクリプトをインストール</a>
+    <ol>
+      <li><strong>Firefox で</strong>上のボタンを押します。</li>
+      <li>Tampermonkey の画面が開いたら「インストール」を押します。</li>
+    </ol>
+    <p class="ok">Tampermonkey のスクリプト一覧に「Muse Voice Autoplay（スマホ版）」があれば完了です。</p>
+    <p class="sub">文字がずらっと並んだ画面が出たときは、Tampermonkey が入っていないか、オフになっています。手順2に戻ってください。</p>
+    <p class="sub">この手順書を別のアプリで見ているときは、Firefox で次のページを開くと続きができます。<br><a href="https://ichinoji-maruichi.github.io/miniapp/muse-voice-autoplay-mobile.html">ichinoji-maruichi.github.io/miniapp/muse-voice-autoplay-mobile.html</a></p>
+
+    <details>
+      <summary>ボタンで入らないとき（コピーして貼り付ける）</summary>
+      <button type="button" id="copy">スクリプトをコピー</button>
+      <p id="result" role="status" class="sub">押すと、全文がコピーされます。</p>
+      <textarea id="script" readonly aria-label="スクリプトの全文">// ==UserScript==
+// @name         Muse Voice Autoplay（スマホ版）
+// @namespace    muse-voice-autoplay
+// @version      0.11.1
+// @description  Muse（muse.ai）のチャットで、返答に添付された音声や動画を自動再生します。非公式のスクリプトです。
+// @match        https://muse.ai/*
+// @match        https://*.muse.ai/*
+// @run-at       document-start
+// @noframes
+// @homepageURL  https://ichinoji-maruichi.github.io/miniapp/muse-voice-autoplay-mobile.html
+// @updateURL    https://ichinoji-maruichi.github.io/miniapp/muse-voice-autoplay.user.js
+// @downloadURL  https://ichinoji-maruichi.github.io/miniapp/muse-voice-autoplay.user.js
+// @grant        none
+// ==/UserScript==
+// Built by build.ps1 from mobile/userscript.js + main.js + content.js. Do not edit the built file.
+// The two extension files run unchanged; this wrapper stands in for what Chrome gives an
+// extension (settings storage, the popup) and keeps the log, since a phone has no console.
+(() =&gt; {
+  'use strict';
+  if (window.__museVoiceAutoplayMobile) return;
+  window.__museVoiceAutoplayMobile = true;
+
+  // ---- log, kept for the "copy log" button ----
+  const lines = [];
+  const text = (v) =&gt; { try { return typeof v === 'string' ? v : JSON.stringify(v); } catch { return String(v); } };
+  const keep = (level) =&gt; (...a) =&gt; {
+    lines.push(`${new Date().toTimeString().slice(0, 8)} ${a.map(text).join(' ').replace('[muse-voice-autoplay] ', '').slice(0, 300)}`);
+    if (lines.length &gt; 300) lines.shift();
+    window.console[level](...a);
+  };
+  const console = { ...window.console, log: keep('log'), warn: keep('warn') };
+
+  // ---- settings (stand-in for chrome.storage) ----
+  const KEY = 'museVoiceAutoplaySettings';
+  const DEFAULTS = { enabled: true, video: true, follow: true, unprompted: true };
+  const load = () =&gt; { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  let settings = load();
+  const listeners = [];
+  const chrome = {
+    storage: {
+      local: {
+        get: (defaults, cb) =&gt; cb({ ...defaults, ...settings }),
+        set: (values) =&gt; {
+          settings = { ...settings, ...values };
+          try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch {}
+          listeners.forEach(fn =&gt; fn(values, 'local'));
+        },
+      },
+      onChanged: { addListener: (fn) =&gt; listeners.push(fn) },
+    },
+  };
+
+  // ---- the extension's own files ----
+  // Muse Voice Autoplay: page-side hook (runs in the page's own JavaScript world).
+// Reports when &lt;audio&gt;/&lt;video&gt; playback starts, pauses and ends, including audio
+// objects that are never put in the DOM (new Audio(...)), so content.js can play
+// several clips one after another. It only listens; it never changes playback.
+(() =&gt; {
+  if (window.__museVoiceAutoplayHook) return;
+  window.__museVoiceAutoplayHook = true;
+
+  const ids = new WeakMap();
+  let seq = 0;
+
+  // Muted / looping media (e.g. an animated avatar video) is not a voice clip.
+  const ignore = (el) =&gt; el.muted || el.loop || el.volume === 0;
+  const send = (el, type) =&gt; {
+    if (ignore(el)) return;
+    document.dispatchEvent(new CustomEvent('muse-voice-autoplay-media', {
+      detail: JSON.stringify({
+        type,
+        id: ids.get(el),
+        ended: el.ended,
+        duration: Number.isFinite(el.duration) ? el.duration : null,
+      }),
+    }));
+  };
+
+  const watch = (el) =&gt; {
+    if (ids.has(el)) return;
+    ids.set(el, ++seq);
+    for (const t of ['playing', 'pause', 'ended']) el.addEventListener(t, () =&gt; send(el, t));
+  };
+
+  const origPlay = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function (...args) {
+    try { watch(this); send(this, 'play'); } catch {}
+    return origPlay.apply(this, args);
+  };
+
+  // Native controls start playback without calling play(); media events do not
+  // bubble, but they do pass through the capture phase.
+  document.addEventListener('play', (e) =&gt; {
+    const el = e.target;
+    if (el instanceof HTMLMediaElement &amp;&amp; !ids.has(el)) { watch(el); send(el, 'play'); }
+  }, true);
+})();
+
+
+  const runContent = () =&gt; {
+    // Muse Voice Autoplay v0.11.1
+// Muse web版（muse.ai）で、メッセージ送信後に届いた返答の音声を自動再生する。
+// 1つの返答に音声が複数あるときは、上から順に1本ずつ（前の再生が終わってから）再生する。
+// 非公式の拡張機能。
+//
+// 仕組み
+//  - 送信した瞬間に、画面にある audio / ボタンを全部「既存」として記録する（履歴は鳴らさない）
+//  - 新しい音声は文書の上から順にキューへ積み、1本ずつ再生する（間に0.4秒）
+//  - 再生の終了は main.js（ページ側の小さなフック）が audio の ended で知らせてくる。
+//    知らせが来ない場合は、表示されている長さ（0:03 など）＋0.8秒待って次へ進む
+//  - 再生中にユーザーがプレイヤーを操作（停止・別の再生）したら、残りのキューは捨てる
+//  - 次のメッセージを送ったら、古い未再生キューは捨てる
+//  - 返答の音声を流し終えて20秒たったら解除。次の送信まで何もしない
+//  - 一度鳴らしたクリップは、再描画されても鳴らさない（位置＋表示テキスト、音声URL等で判定）
+//  - 送信時点で一番下にあったプレイヤーより上に出たものは鳴らさない（履歴の読み込み）
+//  - 会話全体が描き直されたら、描き直されたものを新しい「既存」として扱う
+//  - 対象は小さいプレイヤー枠（文字120字以内・ボタン4個以内）の中だけ。外側の吹き出し枠は捨てる
+//  - 再生成 / retry / 編集 / 評価 などのラベルのボタンは押さない。日本語に \b を使わない
+//  - 枠の文字が1.2秒変化しないのを確認してから積む（経過時間タイマー等を押さない）
+//  - 上スクロール直後（2秒）に出たものは履歴とみなす。ただし今回すでに積んだクリップより
+//    下に出たものは今回の返答なので、スクロール中でも積む
+//  - Muse のように自分のメッセージに data-message-role="user" が付くページでは、送信後に
+//    現れた自分のメッセージより下の音声だけを今回の返答とする。描き直し・スクロール・履歴の
+//    出し入れに左右されないので、上の「描き直し」「上スクロール」「一番下の既存」判定は使わない
+//  - 積んだプレイヤーがスクロール等で描き直されていたら、同じキーの新しいプレイヤーを押す
+//  - 返答に動画が貼られたら（設定でオンのとき）、サムネイルを押して大きく表示し、1回再生したら
+//    閉じる。Muse の表示はループ再生なので、ループを切って1回で止める。音声と同じ列に上から順に並ぶ。
+//    表示中に手で止めたり閉じたり別の動画に移ったりしたら、残りの列は捨てる（表示はそのまま）
+//  - 再生中の音声・動画の枠を青い枠で囲み、画面から外れていれば真ん中までスクロールする（設定でオン/オフ）。
+//    自分でスクロールした直後（2.5秒）は、スクロールせず囲むだけ。Muse はスクロールでメッセージを
+//    作り直すので、メッセージ ID で囲む指定をして、作り直された枠も囲む
+//  - 送信後にページの URL が変わったら、直前（5秒以内）に自分でチャット欄の外（サイドバー等）を
+//    クリックしたか、戻る/進むを使ったときだけ「別の会話に移った」として止める。そうでなければ、
+//    新しいチャットに ID が付いて URL が変わっただけなので、そのまま返答を待つ
+//  - 送っていない返事（予約メッセージなど）も鳴らす（設定でオン/オフ）。Muse の返事のメッセージ ID は
+//    UUID v7 で作られた時刻が入っているので、会話を開いたときに画面にあった一番新しい時刻より新しい
+//    メッセージが後から現れたら「今届いたもの」として、送ったときと同じように鳴らす。会話を開いて
+//    4秒間は表示待ちとして時刻を覚えるだけ。2分より古い時刻のものは鳴らさない（読み込みの遅い履歴対策）
+//  - 作動時間は送信から10分（音声の生成に時間がかかる場合を考慮）
+//  - オン/オフ、動画のオン/オフ、再生中の枠の表示、「再生ボタンのセレクタ指定」はツールバーのポップアップから
+//  - Alt+Shift+A でプレイヤー候補のDOMをコンソールに出力（セレクタ調査用）
+(() =&gt; {
+  'use strict';
+  if (window.__museVoiceAutoplayLoaded) return;
+  window.__museVoiceAutoplayLoaded = true;
+
+  const TAG = '[muse-voice-autoplay]';
+  const LOG = (...a) =&gt; console.log(TAG, ...a);
+  const WARN = (...a) =&gt; console.warn(TAG, ...a);
+
+  // ---- patterns ---------------------------------------------------------
+  const EXTS = 'wav|mp3|m4a|ogg|oga|opus|flac|aac';
+  const AUDIO_EXT = new RegExp(`\\.(?:${EXTS})(?![a-z0-9])`, 'i');
+  const AUDIO_URL = new RegExp(`^(?:blob:|data:audio/)|\\.(?:${EXTS})(?:[?#]|$)`, 'i');
+  // "0:03" / "00:03" (under a minute) or "0:01 / 0:03". Not clock times like "10:05".
+  const DURATION = /(?:^|[^\d:])(?:0{1,2}:\d{2}|\d{1,2}:\d{2}\s*\/\s*\d{1,2}:\d{2})(?![\d:])/;
+  // No \b: it does not work for Japanese. 再生成 / 再生速度 etc. are not "play".
+  const PLAY_LABEL = /(?:^|[^a-z])play(?![a-z])|再生(?!成|速|リスト|回数|数|中)/i;
+  const EXCLUDE_LABEL = new RegExp([
+    'download', 'ダウンロード', '保存', 'save', '削除', 'delete', 'remove',
+    'more', 'その他', 'メニュー', 'menu', '閉じ', 'close', '共有', 'share', 'コピー', 'copy',
+    '作業中', '進行中', '開始済', '思考', 'thinking', 'activity', '詳細', 'details',
+    'ステータス', 'status', 'pause', '一時停止', '停止', 'stop', '送信', 'send',
+    '再生成', 'regenerat', 'retry', 'やり直', '編集', 'edit', 'like', 'good', 'bad',
+    'feedback', '評価', '速度', 'speed', '音量', 'volume', 'mute', 'ミュート',
+    '展開', 'expand', 'collapse', '折りたた', 'open', '開く', '添付', 'attach', 'replay', 'もう一度',
+  ].join('|'), 'i');
+  const CTX_EXCLUDE = /作業中|進行中|開始済|思考中|thinking|working|生成中|実行中|処理中/i;
+
+  const BTN_SEL = 'button,[role="button"]';
+  // Muse marks each audio attachment with data-testid="hatch-chat-attachment-presentation-audio".
+  const AUDIO_MARK = '[data-testid*="audio" i]';
+  // Players are looked for only inside the chat feed (Muse: role="log"), so side panels
+  // (task lists with times such as "0:00") are never clicked. No feed found: whole page.
+  const CHAT_ROOT = '[role="log"]';
+  // The user's own messages (Muse: data-message-role="user"). Everything below the last one is the reply.
+  const USER_MSG = '[data-message-role="user"]';
+  // Muse video attachments: data-testid="hatch-chat-attachment-presentation-video", holding one
+  // role="button" thumbnail ("…を開く"). Clicking it opens a viewer (role="dialog") that plays the
+  // video with sound, looping. The small muted looping preview on hover is not it.
+  const VIDEO_MARK = '[data-testid*="presentation-video" i]';
+  const VIEWER = '[role="dialog"],[aria-modal="true"]';
+  const VIEWER_OPEN_MS = 5000;     // how soon the viewer must open after the click
+  const VIDEO_START_MS = 8000;     // how soon its video must start playing
+  const PRESENTATION = '[data-testid*="presentation" i]'; // Muse: an attachment box (audio / video / image)
+  const USER_SCROLL_QUIET_MS = 2500; // right after you scroll yourself, the playing clip is not scrolled to
+  const FOCUS_CLEAR_MS = 1500;     // the frame stays this long after the last clip ends
+  const NAV_CLICK_MS = 5000;       // a URL change this soon after you clicked outside the chat = you moved
+  const EPOCH_SETTLE_MS = 4000;    // after opening a conversation, messages this soon are its history
+  const ARRIVAL_MAX_AGE_MS = 120000; // a message made longer ago than this is never "just arrived"
+  const LOAD_AT = Date.now();
+  const GRACE_MS = 8000;           // ignore everything this long after page load
+  const ARM_MS = 10 * 60 * 1000;   // how long a send keeps us armed
+  const SETTLE_MS = 1200;          // player text must stay unchanged this long
+  const SCROLL_QUIET_MS = 2000;    // players appearing right after a scroll-up are history
+  const RERENDER_QUIET_MS = 2500;  // after a full re-render, new players this soon are history too
+  const GAP_MS = 400;              // pause between queued clips
+  const START_CHECK_MS = 1500;     // how soon a clicked clip must report that it started
+  const FALLBACK_MS = 6000;        // wait per clip when neither events nor a duration are known
+  const MISSING_MAX_MS = 60000;    // how long to wait for a queued clip scrolled off the page
+  const PEEK_WAIT_MS = 2000;       // give an undrawn attachment this long to be drawn by itself…
+  const PEEK_MS = 4000;            // …then bring it on the screen, and move on if it is still not drawn after this
+  const PEEK_PASSIVE_MS = 15000;   // when scrolling is turned off, just wait this long
+  const SETTLE_MAX_MS = 8000;      // a clip above that never settles holds the next one no longer than this
+  const DONE_QUIET_MS = 20000;     // disarm this long after the last clip of a reply
+  const MAX_CLIPS = 12;            // clips per send
+  const MAX_CTX_TEXT = 120;
+  const MAX_CTX_BUTTONS = 4;
+
+  // ---- state ------------------------------------------------------------
+  const S = { enabled: true, video: true, follow: true, unprompted: true, playSelector: '' };
+  let armedUntil = 0;
+  let scrollUpAt = 0;
+  let userScrollAt = 0;            // you scrolled yourself (wheel / touch / keys), any direction
+  let rerenderUntil = 0;
+  let oldPlayers = [];               // player nodes present when armed (history)
+  const baseline = new WeakSet();    // elements that must never be autoplayed
+  const stability = new WeakMap();   // ctx/audio -&gt; { text, since }
+  const queuedNodes = new WeakSet(); // player nodes already queued/played this page
+  const playedKeys = new Set(loadPlayed());
+  const playedFp = new Set();        // position|text of clips played since arming
+
+  let queue = [];          // [{ g, target, key, fp, durationSec }]
+  let current = null;      // { item, timers, mediaId, retried, startedAt }
+  let lastEndAt = 0;
+  let playedThisArm = 0;
+  let mediaHookSeen = false;
+  let pumpTimer = 0;
+  let lastQueuedNode = null; // player node of the newest clip queued since arming
+  let armMsgIds = new Set();  // data-message-id of every message on the page when armed
+  let armUserMsgs = new WeakSet(); // your message elements on the page when armed (for pages without ids)
+  let armPath = '';           // the conversation we were armed in
+  let navClickAt = 0;         // you clicked outside the chat feed / message box (sidebar, menu…) or went back/forward
+  let navClickPath = '';      // the address when you did
+  let armLastMsg = null;      // the bottom message on the page when armed
+  let armLastId = null;       // …and its id (to find it again after a redraw)
+  let armWasEmpty = false;    // the chat had no messages when armed (a new chat)
+  let sentMsg = null;         // { id, el }: the message you sent, once found
+  let lastPlayedMsgId = null; // message id of the last clip played for this reply
+  let arrivalTs = 0;          // armed by a message that arrived on its own: play messages made after this time
+  const queuedKeys = new Set(); // keys of clips queued this page (a re-drawn copy is not queued again)
+
+  function loadPlayed() {
+    try { return JSON.parse(sessionStorage.getItem('museVoiceAutoplayPlayed') || '[]'); } catch { return []; }
+  }
+  function savePlayed() {
+    try { sessionStorage.setItem('museVoiceAutoplayPlayed', JSON.stringify([...playedKeys].slice(-200))); } catch {}
+  }
+
+  // ---- helpers ----------------------------------------------------------
+  const norm = (s) =&gt; (s || '').replace(/\s+/g, ' ').trim();
+  // Text of a node with a space between text pieces, so that adjacent tags such as
+  // &lt;span&gt;voice.wav&lt;/span&gt;&lt;span&gt;0:03&lt;/span&gt; read "voice.wav 0:03", not "voice.wav0:03".
+  const spacedText = (node) =&gt; {
+    const parts = [];
+    const w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) parts.push(n.nodeValue);
+    return norm(parts.join(' '));
+  };
+  const inGrace = () =&gt; Date.now() - LOAD_AT &lt; GRACE_MS;
+  const armed = () =&gt; S.enabled &amp;&amp; Date.now() &lt; armedUntil;
+  const qsa = (sel) =&gt; { try { return [...document.querySelectorAll(sel)]; } catch { return []; } };
+  const chatRoots = () =&gt; { const r = qsa(CHAT_ROOT); return r.length ? r : [document]; };
+  const qsaChat = (sel) =&gt; { try { return chatRoots().flatMap(r =&gt; [...r.querySelectorAll(sel)]); } catch { return []; } };
+  const inChat = (el) =&gt; !document.querySelector(CHAT_ROOT) || !!el.closest(CHAT_ROOT);
+  const stripTimes = (t) =&gt; t.replace(/\d{1,2}:\d{2}/g, '').trim();
+  const inDialog = (el) =&gt; !!el.closest('[role="dialog"],[role="alertdialog"],[aria-modal="true"]');
+  const countDialogs = () =&gt; qsa('[role="dialog"],[role="alertdialog"],[aria-modal="true"]').length;
+  const labelOf = (el) =&gt; norm([el.getAttribute('aria-label'), el.getAttribute('title'), el.textContent]
+    .filter(Boolean).join(' ')).slice(0, 200);
+  const hasAudioLink = (node) =&gt; [...node.querySelectorAll('a[href],[download]')].some(a =&gt;
+    AUDIO_URL.test(a.getAttribute('href') || '') || AUDIO_EXT.test(a.getAttribute('download') || ''));
+  // b comes after a in the document, and neither contains the other
+  const follows = (a, b) =&gt; a !== b &amp;&amp; !a.contains(b) &amp;&amp; !b.contains(a) &amp;&amp;
+    !!(a.compareDocumentPosition(b) &amp; Node.DOCUMENT_POSITION_FOLLOWING);
+
+  // Pages that mark your own messages (Muse: data-message-role="user"): the reply is everything
+  // below the message you just sent. undefined = no such marks (generic mode),
+  // null = the message you sent is not on the page now, else that message element.
+  // Muse only draws the messages near the screen: scrolling removes and re-creates them,
+  // so the message you sent is remembered by its id, and an older message of yours that
+  // scrolling brings back is never taken for it.
+  // Muse message ids are UUID v7 (also "assistant-msg-&lt;uuid&gt;"): the first 48 bits are the time it was made.
+  const idTime = (id) =&gt; {
+    const m = /(?:^|-)([0-9a-f]{8})-([0-9a-f]{4})-7[0-9a-f]{3}-/i.exec(id || '');
+    return m ? parseInt(m[1] + m[2], 16) : 0;
+  };
+  const msgTime = (n) =&gt; idTime(n?.closest?.('[data-message-id]')?.getAttribute('data-message-id'));
+  const findMsg = (id) =&gt; qsaChat('[data-message-id]').find(m =&gt; m.getAttribute('data-message-id') === id) || null;
+  const scrollerOf = (el) =&gt; {
+    for (let n = el.parentElement; n &amp;&amp; n !== document.documentElement; n = n.parentElement) {
+      if (/(auto|scroll)/.test(getComputedStyle(n).overflowY) &amp;&amp; n.scrollHeight &gt; n.clientHeight) return n;
+    }
+    return document.scrollingElement;
+  };
+  const atBottom = (el) =&gt; {
+    const sc = scrollerOf(el);
+    if (!sc) return true;
+    if (getComputedStyle(sc).flexDirection === 'column-reverse') return Math.abs(sc.scrollTop) &lt; 200;
+    return sc.scrollHeight - sc.scrollTop - sc.clientHeight &lt; 200;
+  };
+  const replyStart = () =&gt; {
+    if (sentMsg) {
+      if (sentMsg.el &amp;&amp; sentMsg.el.isConnected) return sentMsg.el;
+      const el = sentMsg.id &amp;&amp; findMsg(sentMsg.id);
+      if (el) return (sentMsg.el = el);
+    }
+    const users = qsaChat(USER_MSG);
+    if (!users.length) return sentMsg ? null : undefined;
+    const last = users[users.length - 1];
+    const id = last.getAttribute('data-message-id');
+    if (armUserMsgs.has(last) || (id &amp;&amp; armMsgIds.has(id))) return null;
+    // It must be new: below what was at the bottom when you sent, or (if that is gone) at the bottom now.
+    // Once found, it is only replaced (its id changed) by a message proven to be below that bottom one.
+    // The bottom message from when you sent may have been redrawn (a new chat is redrawn when it is
+    // saved, and your message gets a new id then): find it again by its id.
+    if (armLastMsg &amp;&amp; !armLastMsg.isConnected &amp;&amp; armLastId) armLastMsg = findMsg(armLastId) || armLastMsg;
+    // The chat was empty when you sent: there is no older message of yours to mistake for it.
+    const ok = armLastMsg &amp;&amp; armLastMsg.isConnected ? follows(armLastMsg, last) :
+      (armWasEmpty || (!sentMsg &amp;&amp; atBottom(last)));
+    if (!ok) return null;
+    if (!sentMsg || sentMsg.id !== id) LOG('your message found', id ? `(id ${id})` : '');
+    sentMsg = { id, el: last };
+    return last;
+  };
+
+  const describe = (el) =&gt; {
+    const a = el.getAttribute?.('aria-label');
+    const cls = norm(el.getAttribute?.('class')).split(' ').filter(Boolean).slice(0, 3).join('.');
+    return `&lt;${el.tagName.toLowerCase()}${a ? ` aria-label="${a}"` : ''}${cls ? ` class="${cls}"` : ''}&gt;`;
+  };
+  const selectorGuess = (el) =&gt; {
+    const tag = el.tagName.toLowerCase();
+    for (const attr of ['data-testid', 'data-test', 'aria-label', 'name', 'title']) {
+      const v = el.getAttribute(attr);
+      if (v) return `${tag}[${attr}="${v.replace(/["\\]/g, '\\$&amp;')}"]`;
+    }
+    const cls = [...el.classList].filter(c =&gt; !/\d{3,}|^css-|^sc-/.test(c)).slice(0, 3);
+    return cls.length ? tag + cls.map(c =&gt; '.' + CSS.escape(c)).join('') : `(no stable attribute on ${tag})`;
+  };
+
+  // Smallest ancestor (up to 5 levels) that looks like an audio player:
+  // short text that has an audio file name / short duration / &lt;audio&gt; / audio link.
+  // Climbing into something with long text (a message bubble) gives up.
+  const playerContainer = (el) =&gt; {
+    let node = el.parentElement;
+    for (let i = 0; i &lt; 6 &amp;&amp; node &amp;&amp; node !== document.body &amp;&amp; node !== document.documentElement &amp;&amp;
+      !node.matches(CHAT_ROOT); i++, node = node.parentElement) {
+      if (norm(node.textContent).length &gt; MAX_CTX_TEXT) return null;
+      const text = spacedText(node);
+      if (node.querySelector('audio') || AUDIO_EXT.test(text) || DURATION.test(text) || hasAudioLink(node) ||
+        node.matches(AUDIO_MARK)) {
+        if (CTX_EXCLUDE.test(text)) return null;
+        if (node.querySelectorAll(BTN_SEL).length &gt; MAX_CTX_BUTTONS) return null;
+        return node;
+      }
+    }
+    return null;
+  };
+
+  // 0 = not a play candidate, 1 = small unlabelled icon, 2 = labelled play, 3 = user selector
+  const buttonScore = (btn) =&gt; {
+    if (btn.disabled || btn.getAttribute('aria-disabled') === 'true') return 0;
+    const label = labelOf(btn);
+    if (EXCLUDE_LABEL.test(label)) return 0;
+    if (btn.querySelector('img,video,canvas,picture')) return 0;
+    const r = btn.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) return 0;
+    if (r.width &gt; 160 || r.height &gt; 80) return 0; // a whole row / card, not a play button
+    if (PLAY_LABEL.test(label) &amp;&amp; stripTimes(label).length &lt;= 30) return 2;
+    if (label.replace(/\d{1,2}:\d{2}/g, '').trim().length &gt; 12) return 0;
+    if (r.width &gt; 56 || r.height &gt; 56) return 0;
+    return 1;
+  };
+
+  const strongSignal = (g) =&gt; !!(g.video || g.audios.length || (g.ctx &amp;&amp; (
+    g.ctx.querySelector('audio') || AUDIO_EXT.test(spacedText(g.ctx)) || hasAudioLink(g.ctx) ||
+    g.ctx.closest(AUDIO_MARK) || g.ctx.querySelector(AUDIO_MARK))));
+
+  // Gather player groups. With includeBaseline=false only elements added since arming.
+  const collect = (includeBaseline) =&gt; {
+    const groups = new Map();
+    const loose = [];
+    const group = (ctx) =&gt; {
+      let g = groups.get(ctx);
+      if (!g) groups.set(ctx, g = { ctx, buttons: [], audios: [] });
+      return g;
+    };
+    const skip = (el) =&gt; (!includeBaseline &amp;&amp; baseline.has(el)) || inDialog(el);
+
+    if (S.playSelector) {
+      for (const el of qsaChat(S.playSelector)) {
+        if (skip(el)) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) continue;
+        group(playerContainer(el) || el.parentElement || el).buttons.push({ el, score: 3 });
+      }
+    } else {
+      for (const el of qsaChat(BTN_SEL)) {
+        if (skip(el)) continue;
+        const score = buttonScore(el);
+        if (!score) continue;
+        const ctx = playerContainer(el);
+        if (ctx) group(ctx).buttons.push({ el, score });
+      }
+    }
+    for (const a of qsaChat('audio')) {
+      if (skip(a)) continue;
+      const ctx = playerContainer(a);
+      if (ctx) group(ctx).audios.push(a); else loose.push(a);
+    }
+    // Keep only the innermost containers: an outer one (e.g. a short bubble that
+    // also holds copy / regenerate icons) is dropped when a player sits inside it,
+    // including a player that was already played (its buttons are in the baseline).
+    const ctxs = [...groups.keys()];
+    const holdsInnerPlayer = (ctx) =&gt; [...ctx.querySelectorAll(BTN_SEL + ',audio')].some(el =&gt; {
+      const c = playerContainer(el);
+      return c &amp;&amp; c !== ctx &amp;&amp; ctx.contains(c);
+    });
+    const list = [...groups.values()].filter(g =&gt;
+      !ctxs.some(o =&gt; o !== g.ctx &amp;&amp; g.ctx.contains(o)) &amp;&amp; !holdsInnerPlayer(g.ctx));
+    for (const a of loose) list.push({ ctx: null, buttons: [], audios: [a] });
+    if (S.video) {
+      for (const mark of qsaChat(VIDEO_MARK)) {
+        const btn = mark.querySelector('[role="button"],button');
+        if (!btn || skip(btn)) continue;
+        const r = btn.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) continue;
+        list.push({ ctx: mark, buttons: [{ el: btn, score: 2 }], audios: [], video: true });
+      }
+    }
+    return list;
+  };
+
+  const groupNode = (g) =&gt; g.ctx || g.audios[0] || g.buttons[0]?.el;
+  const groupText = (g) =&gt; g.ctx ? spacedText(g.ctx)
+    : (g.audios[0]?.currentSrc || g.audios[0]?.getAttribute('src') || '');
+  const byDocOrder = (a, b) =&gt; (follows(groupNode(a), groupNode(b)) ? -1 : 1);
+
+  const isStable = (g) =&gt; {
+    const node = groupNode(g);
+    const text = groupText(g);
+    const prev = stability.get(node);
+    if (!prev || prev.text !== text) { stability.set(node, { text, since: Date.now() }); return false; }
+    return Date.now() - prev.since &gt;= SETTLE_MS;
+  };
+
+  const forget = (groups, why) =&gt; {
+    for (const g of groups) {
+      g.buttons.forEach(b =&gt; baseline.add(b.el));
+      g.audios.forEach(a =&gt; baseline.add(a));
+    }
+    if (groups.length) LOG(`ignored ${groups.length} player(s): ${why}`);
+  };
+
+  const keyOf = (g, target) =&gt; {
+    if (g.video) {
+      const msg = target.closest('[data-message-id]');
+      if (!msg) return null;
+      return 'video:' + msg.getAttribute('data-message-id') + '#' + [...msg.querySelectorAll(VIDEO_MARK)].indexOf(g.ctx);
+    }
+    const scope = g.ctx || target;
+    const audio = g.audios[0] || (target.tagName === 'AUDIO' ? target : scope.querySelector?.('audio'));
+    const src = audio &amp;&amp; (audio.currentSrc || audio.getAttribute('src') ||
+      audio.querySelector('source[src]')?.getAttribute('src'));
+    if (src) return 'src:' + src;
+    const link = [...(scope.querySelectorAll?.('a[href]') || [])].find(a =&gt; AUDIO_URL.test(a.getAttribute('href')));
+    if (link) return 'href:' + link.href;
+    const msg = target.closest('[data-message-id],[data-msg-id],[data-messageid]');
+    if (msg) {
+      // One message can carry several clips: add which player of the message this is.
+      const players = [...msg.querySelectorAll(BTN_SEL + ',audio')].map(el =&gt; playerContainer(el))
+        .filter((c, i, a) =&gt; c &amp;&amp; a.indexOf(c) === i);
+      const idx = players.indexOf(g.ctx || playerContainer(target));
+      return 'msg:' + (msg.dataset.messageId || msg.dataset.msgId || msg.dataset.messageid) + '#' + idx;
+    }
+    return null; // no stable key: rely on position + text
+  };
+
+  const pickTarget = (g) =&gt; {
+    if (g.buttons.length) return g.buttons.reduce((best, b) =&gt; (b.score &gt; best.score ? b : best)).el;
+    return g.audios[0] || null;
+  };
+
+  // Shown length of the clip in seconds ("0:01 / 0:03" -&gt; 3), or null.
+  const shownDuration = (g) =&gt; {
+    const m = [...groupText(g).matchAll(/(\d{1,2}):(\d{2})(?![\d:])/g)].pop();
+    const sec = m ? Number(m[1]) * 60 + Number(m[2]) : 0;
+    return sec &gt; 0 ? sec : null; // "0:00" = elapsed time before playing, not the length
+  };
+
+  // ---- arming -----------------------------------------------------------
+  // Armed by a message that arrived on its own: that message (and later ones) are not history.
+  const isArrival = (el) =&gt; !!arrivalTs &amp;&amp; msgTime(el) &gt; arrivalTs;
+  const snapshot = () =&gt; {
+    qsa('audio,' + BTN_SEL).forEach(el =&gt; { if (!isArrival(el)) baseline.add(el); });
+    if (S.playSelector) qsa(S.playSelector).forEach(el =&gt; { if (!isArrival(el)) baseline.add(el); });
+    oldPlayers = collect(true).filter(strongSignal).map(groupNode).filter(n =&gt; !isArrival(n));
+  };
+  const arm = (why, since = 0) =&gt; {
+    if (!S.enabled) return;
+    cancelQueue(since ? 'a new message arrived' : 'a new message was sent');
+    arrivalTs = since;
+    snapshot();
+    playedFp.clear();
+    playedThisArm = 0;
+    lastQueuedNode = null;
+    armMsgIds = new Set(qsaChat('[data-message-id]').map(m =&gt; m.getAttribute('data-message-id')));
+    armUserMsgs = new WeakSet(qsaChat(USER_MSG));
+    armLastMsg = qsaChat('[data-message-id]').pop() || null;
+    armLastId = armLastMsg?.getAttribute('data-message-id') || null;
+    armWasEmpty = !armLastMsg;
+    sentMsg = null;
+    lastPlayedMsgId = null;
+    armPath = location.pathname;
+    rerenderUntil = 0;
+    armedUntil = Date.now() + ARM_MS;
+    LOG('armed by', why);
+    // History that is still rendering during the grace period is snapshotted when it ends.
+    if (inGrace()) setTimeout(() =&gt; { snapshot(); schedule(); }, GRACE_MS - (Date.now() - LOAD_AT) + 50);
+    else schedule();
+  };
+  const disarm = (why) =&gt; {
+    if (armedUntil &gt; Date.now()) LOG('disarmed:', why);
+    armedUntil = 0;
+  };
+
+  const isComposer = (t) =&gt; !!t &amp;&amp; (t.tagName === 'TEXTAREA' || t.isContentEditable ||
+    (t.tagName === 'INPUT' &amp;&amp; /^(text|search)$/i.test(t.type)));
+
+  addEventListener('keydown', (e) =&gt; {
+    if (e.key === 'Enter' &amp;&amp; !e.shiftKey &amp;&amp; !e.isComposing &amp;&amp; e.keyCode !== 229 &amp;&amp; isComposer(e.target)) {
+      arm('Enter');
+    }
+    if (['PageUp', 'Home', 'ArrowUp'].includes(e.key) &amp;&amp; !isComposer(e.target)) scrollUpAt = Date.now();
+    if (['PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown', ' '].includes(e.key) &amp;&amp; !isComposer(e.target)) userScrollAt = Date.now();
+    if (e.altKey &amp;&amp; e.shiftKey &amp;&amp; (e.key === 'A' || e.key === 'a' || e.code === 'KeyA')) dump();
+  }, true);
+
+  // A click outside the chat feed, the message box and dialogs (a sidebar link, a menu…) may take
+  // you to another conversation. (Not the send button: a new chat may change its address on send.)
+  const noteNavClick = (t) =&gt; {
+    if (!t?.closest || t.closest(CHAT_ROOT) || isComposer(t) || inDialog(t)) return;
+    navClickAt = Date.now();
+    navClickPath = location.pathname;
+  };
+  addEventListener('popstate', () =&gt; { navClickAt = Date.now(); navClickPath = armPath; });
+
+  addEventListener('click', (e) =&gt; {
+    if (!e.isTrusted) return; // our own synthetic clicks
+    const btn = e.target.closest?.(BTN_SEL);
+    if (!btn) return noteNavClick(e.target);
+    const label = norm([btn.getAttribute('aria-label'), btn.getAttribute('title'),
+      (btn.textContent || '').slice(0, 40)].join(' '));
+    if (/send|送信/i.test(label) &amp;&amp; !/resend|再送/i.test(label)) { arm('send button'); return; }
+    if (btn.type === 'submit' &amp;&amp; btn.form?.querySelector('textarea,[contenteditable="true"]')) { arm('submit button'); return; }
+    noteNavClick(e.target);
+    // The user operated a player (or opened a video) themselves: hand control back to them.
+    if ((current || queue.length) &amp;&amp; btn.closest(VIDEO_MARK)) { cancelQueue('you opened a video yourself'); return; }
+    if ((current || queue.length) &amp;&amp; inChat(btn) &amp;&amp;
+      (playerContainer(btn) || (S.playSelector &amp;&amp; btn.matches?.(S.playSelector)))) {
+      cancelQueue('you used a player yourself');
+    }
+  }, true);
+
+  addEventListener('submit', (e) =&gt; {
+    if (e.target.querySelector?.('textarea,[contenteditable="true"]')) arm('form submit');
+  }, true);
+
+  addEventListener('wheel', (e) =&gt; { userScrollAt = Date.now(); if (e.deltaY &lt; 0) scrollUpAt = Date.now(); },
+    { capture: true, passive: true });
+  addEventListener('touchmove', () =&gt; { userScrollAt = Date.now(); }, { capture: true, passive: true });
+  const lastTop = new WeakMap();
+  addEventListener('scroll', (e) =&gt; {
+    const el = e.target === document ? document.scrollingElement : e.target;
+    if (!el || typeof el.scrollTop !== 'number') return;
+    const prev = lastTop.get(el);
+    lastTop.set(el, el.scrollTop);
+    if (prev !== undefined &amp;&amp; el.scrollTop &lt; prev - 40) scrollUpAt = Date.now();
+  }, { capture: true, passive: true });
+
+  // ---- scanning ---------------------------------------------------------
+  let timer = 0;
+  const schedule = (delay = 250) =&gt; {
+    if (timer || !armed()) return;
+    timer = setTimeout(() =&gt; { timer = 0; scan(); }, delay);
+  };
+
+  const scan = () =&gt; {
+    if (!armed()) return;
+    if (playedThisArm &amp;&amp; !current &amp;&amp; !queue.length &amp;&amp; Date.now() - lastEndAt &gt; DONE_QUIET_MS) {
+      return disarm('reply finished');
+    }
+    if (location.pathname !== armPath) {
+      if (Date.now() - navClickAt &lt; NAV_CLICK_MS &amp;&amp; navClickPath === armPath) return disarm('moved to another conversation');
+      // Nothing you did: a new chat got its own address when it was saved. Same conversation; keep waiting.
+      LOG('the page address changed by itself (a new chat got its id?); still waiting for the reply');
+      armPath = location.pathname;
+    }
+    if (inGrace() || document.hidden) return;
+
+    // Armed by a message that arrived on its own: the reply is every message made after it arrived.
+    const start = arrivalTs ? true : replyStart();
+    if (start === null) return; // the message you sent is not on the page (yet / scrolled away)
+    const marked = !!start;
+    let all = collect(false).filter(g =&gt; pickTarget(g) &amp;&amp; !queuedNodes.has(groupNode(g)) &amp;&amp;
+      (!marked || (arrivalTs ? msgTime(groupNode(g)) &gt; arrivalTs : follows(start, groupNode(g)))));
+    if (!all.length) {
+      // Nothing to play, but part of the reply is not drawn (a voice above a long text): look there.
+      if (marked &amp;&amp; !current &amp;&amp; !queue.length) {
+        // Below the last clip played only: clips already played may be undrawn again.
+        const from = lastPlayedMsgId ? findMsg(lastPlayedMsgId) : start;
+        const box = from &amp;&amp; undrawnAfter(from).find(m =&gt; !peeks.get(peekKey(m))?.done);
+        if (box) { peek(box); schedule(500); }
+      }
+      return;
+    }
+    if (!marked &amp;&amp; Date.now() - scrollUpAt &lt; SCROLL_QUIET_MS) {
+      // Scrolling up can load older messages, but players below a clip already queued for this
+      // reply are this reply (they keep arriving while you scroll to read it).
+      const anchor = lastQueuedNode &amp;&amp; lastQueuedNode.isConnected ? lastQueuedNode : null;
+      const history = anchor ? all.filter(g =&gt; !follows(anchor, groupNode(g))) : all;
+      forget(history, 'appeared while scrolling up (history)');
+      all = all.filter(g =&gt; !history.includes(g));
+      if (!all.length) return;
+    }
+
+    const stable = all.filter(isStable);
+    if (stable.length &lt; all.length) schedule(300); // come back when the rest settles
+    if (!stable.length) return;
+
+    // Prefer groups that clearly are audio (file name / &lt;audio&gt; / audio link)
+    // over ones that only show a short duration.
+    const strong = stable.filter(strongSignal);
+    let pool = strong.length ? strong : stable;
+
+    // The whole conversation was re-rendered: every player from before is gone.
+    // What appears now (and shortly after) is history; it becomes the new "old".
+    // (Not needed when the page marks your messages: the reply is found from your message.)
+    const oldAlive = marked ? [] : oldPlayers.filter(n =&gt; n.isConnected);
+    if (!marked &amp;&amp; ((oldPlayers.length &amp;&amp; !oldAlive.length) || Date.now() &lt; rerenderUntil)) {
+      forget(pool, 'conversation re-rendered (history)');
+      oldPlayers = collect(true).filter(strongSignal).map(groupNode);
+      rerenderUntil = Date.now() + RERENDER_QUIET_MS;
+      return;
+    }
+
+    // Only players below the newest player that was there when you sent.
+    const lastOld = oldAlive.reduce((last, n) =&gt; (!last || follows(last, n) ? n : last), null);
+    if (lastOld) {
+      forget(pool.filter(g =&gt; !follows(lastOld, groupNode(g))), 'above the newest old player (older message)');
+      pool = pool.filter(g =&gt; follows(lastOld, groupNode(g)));
+    }
+    if (!strong.length &amp;&amp; pool.length &gt; 1) return forget(pool, 'several duration-only players at once');
+    if (!pool.length) return;
+
+    const ordered = collect(true).sort(byDocOrder).map(groupNode);
+    for (const g of pool.sort(byDocOrder)) {
+      const target = pickTarget(g);
+      const key = keyOf(g, target);
+      const fp = ordered.indexOf(groupNode(g)) + '|' + stripTimes(groupText(g));
+      // A re-drawn copy of a clip that is waiting in the queue: leave it to the queue.
+      if (key &amp;&amp; queuedKeys.has(key) &amp;&amp; !playedKeys.has(key)) { queuedNodes.add(groupNode(g)); continue; }
+      // With a stable key, positions are not compared: they shift when history loads or unloads.
+      if (key ? playedKeys.has(key) : playedFp.has(fp)) { forget([g], `already played (${key || fp})`); continue; }
+      if (playedThisArm + queue.length &gt;= MAX_CLIPS) {
+        forget([g], `more than ${MAX_CLIPS} clips for one message`);
+        continue;
+      }
+      queuedNodes.add(groupNode(g));
+      if (key) queuedKeys.add(key);
+      lastQueuedNode = groupNode(g);
+      playedFp.add(fp);
+      const msgId = target.closest('[data-message-id]')?.getAttribute('data-message-id') || null;
+      const pos = enqueue({ g, target, key, fp, msgId, durationSec: shownDuration(g) });
+      LOG(`queued clip #${playedThisArm + pos + 1}:`, describe(target),
+        key ? `key=${key}` : '(no stable key)', pos &lt; queue.length - 1 ? '(found late; put back in its place)' : '');
+    }
+    pump();
+  };
+
+  // ---- messages that arrive on their own (scheduled messages etc.) -------
+  // Muse message ids carry the time they were made. Remember the newest time on the page when a
+  // conversation is opened (and while it settles); a newer one that appears later just arrived.
+  let seenMaxTs = 0;
+  let epochAt = 0;
+  let epochPath = '';
+  let arrivalTimer = 0;
+  const scheduleArrivals = () =&gt; {
+    if (!arrivalTimer) arrivalTimer = setTimeout(() =&gt; { arrivalTimer = 0; checkArrivals(); }, 300);
+  };
+  const checkArrivals = () =&gt; {
+    if (location.pathname !== epochPath) {
+      // You opened another conversation: start over. The address changing by itself (a new chat
+      // getting its id) is the same conversation.
+      if (!epochPath || (Date.now() - navClickAt &lt; NAV_CLICK_MS &amp;&amp; navClickPath === epochPath)) {
+        seenMaxTs = 0;
+        epochAt = Date.now();
+      }
+      epochPath = location.pathname;
+    }
+    const fresh = [];
+    let max = seenMaxTs;
+    for (const m of qsaChat('[data-message-id]')) {
+      if (m.matches(USER_MSG)) continue;
+      const t = idTime(m.getAttribute('data-message-id'));
+      if (t &gt; seenMaxTs) fresh.push(m);
+      if (t &gt; max) max = t;
+    }
+    const before = seenMaxTs;
+    seenMaxTs = max;
+    if (!fresh.length || inGrace() || Date.now() - epochAt &lt; EPOCH_SETTLE_MS) return;
+    if (!S.enabled || !S.unprompted || armed()) return; // when armed, the reply you are waiting for covers it
+    if (max &lt; Date.now() - ARRIVAL_MAX_AGE_MS) return;   // old: history that loaded late
+    LOG(`${fresh.length} message(s) arrived without you sending (made ${new Date(max).toLocaleTimeString()})`);
+    arm('a message that arrived on its own', before || 1);
+  };
+
+  // ---- showing the playing clip -----------------------------------------
+  // A blue frame around the playing clip's box, scrolled into view when it is off the screen.
+  const FOCUS_CSS = 'outline: 3px solid #0a84ff !important; outline-offset: 3px; border-radius: 14px; ' +
+    'box-shadow: 0 0 0 8px rgba(10, 132, 255, .22) !important; transition: outline-color .2s, box-shadow .2s;';
+  let focusStyle = null;
+  let focusSheet = null;     // used instead when the page's security policy blocks &lt;style&gt; (phone version)
+  let focusNode = null;
+  let focusClearTimer = 0;
+  const focusCss = (extra) =&gt; {
+    const css = '[data-muse-voice-autoplay-playing]' + (extra ? ',' + extra : '') + '{' + FOCUS_CSS + '}';
+    if (!focusStyle || !focusStyle.isConnected) {
+      focusStyle = document.createElement('style');
+      focusStyle.id = 'muse-voice-autoplay-focus';
+      (document.head || document.documentElement).append(focusStyle);
+    }
+    focusStyle.textContent = css;
+    if (focusStyle.sheet) return;
+    if (!focusSheet) focusSheet = new CSSStyleSheet();
+    focusSheet.replaceSync(css);
+    if (!document.adoptedStyleSheets.includes(focusSheet)) document.adoptedStyleSheets = [...document.adoptedStyleSheets, focusSheet];
+  };
+  const clearFocus = () =&gt; {
+    clearTimeout(focusClearTimer);
+    if (focusNode) focusNode.removeAttribute('data-muse-voice-autoplay-playing');
+    focusNode = null;
+    if (focusStyle) focusStyle.textContent = '';
+    if (focusSheet) focusSheet.replaceSync('');
+  };
+  const inView = (node, edge) =&gt; {
+    const sc = scrollerOf(node);
+    const r = node.getBoundingClientRect();
+    const v = sc &amp;&amp; sc !== document.scrollingElement ? sc.getBoundingClientRect() : { top: 0, bottom: innerHeight };
+    const margin = edge ? Math.min(80, (v.bottom - v.top) * 0.15) : 0;
+    return r.top &gt;= v.top + margin &amp;&amp; r.bottom &lt;= v.bottom - margin;
+  };
+  const showNode = (node) =&gt; {
+    if (Date.now() - userScrollAt &lt; USER_SCROLL_QUIET_MS) return; // you are scrolling: don't pull the page away
+    if (inView(node, true)) return; // already well in view
+    node.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  };
+  const setFocus = (item) =&gt; {
+    clearFocus();
+    if (!S.follow) return;
+    const node = item.g.ctx || item.target;
+    if (!node || !node.isConnected) return;
+    const box = node.closest?.(PRESENTATION) || node;
+    focusNode = box;
+    box.setAttribute('data-muse-voice-autoplay-playing', '');
+    // Muse re-creates messages while you scroll: a rule by message id also frames the new copy.
+    const msg = box.closest('[data-message-id]');
+    const rule = msg &amp;&amp; box.matches(PRESENTATION) &amp;&amp; msg.querySelectorAll(PRESENTATION).length === 1
+      ? `[data-message-id="${CSS.escape(msg.getAttribute('data-message-id'))}"] ${PRESENTATION}` : '';
+    focusCss(rule);
+    showNode(box);
+  };
+
+  // ---- queue playback ---------------------------------------------------
+  // Muse draws only the messages near the screen, so a clip can be found after the ones below
+  // it. Keep the queue in reply order: by page order when both are on the page, else by message
+  // id when the ids are time-ordered (UUID v7, as Muse uses), else in the order found.
+  const TIME_ID = /^(?:[a-z-]*-)?[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-/i;
+  const playsBefore = (a, b) =&gt; {
+    const na = groupNode(a.g), nb = groupNode(b.g);
+    if (na &amp;&amp; nb &amp;&amp; na.isConnected &amp;&amp; nb.isConnected) return follows(na, nb);
+    if (a.msgId &amp;&amp; b.msgId &amp;&amp; TIME_ID.test(a.msgId) &amp;&amp; TIME_ID.test(b.msgId)) {
+      return a.msgId.replace(/^[a-z-]*-(?=[0-9a-f]{8}-)/i, '') &lt; b.msgId.replace(/^[a-z-]*-(?=[0-9a-f]{8}-)/i, '');
+    }
+    return false;
+  };
+  // Muse also leaves attachments (audio / image) undrawn while they are far from the screen:
+  // the message is there (data-message-has-presentation="true") but holds no attachment yet.
+  // Such a message between the last clip played (or your message) and the next clip may be an
+  // earlier clip: hold on. (Further up, already played clips may be undrawn again: not looked at.)
+  const undrawn = (m) =&gt; !m.querySelector('[data-testid*="presentation" i],' + AUDIO_MARK);
+  // On a small screen such an attachment may never get near enough by itself. Bring it on the
+  // screen once; if it still shows no player, it is not a clip (or not coming): move on.
+  const peeks = new Map(); // message id -&gt; { seen, shown, done, back }
+  const peekKey = (m) =&gt; m.getAttribute('data-message-id') || m;
+  const outline = (m) =&gt; [...m.querySelectorAll('*')].slice(0, 12)
+    .map(e =&gt; e.tagName.toLowerCase() + (e.getAttribute('data-testid') ? `[${e.getAttribute('data-testid')}]` : '')).join(' ') || '(empty)';
+  const peek = (m) =&gt; { // true = no need to wait for it any more
+    const now = Date.now();
+    let p = peeks.get(peekKey(m));
+    if (!p) peeks.set(peekKey(m), p = { seen: now, shown: 0, done: false });
+    if (p.done) return true;
+    if (document.hidden) { p.shown = 0; return false; } // nothing is drawn while the screen is off
+    if (!p.shown &amp;&amp; inView(m, false)) p.shown = now;
+    else if (!p.shown &amp;&amp; S.follow &amp;&amp; now - p.seen &gt;= PEEK_WAIT_MS &amp;&amp; now - userScrollAt &gt;= USER_SCROLL_QUIET_MS) {
+      LOG('showing an attachment that is not drawn yet:', outline(m));
+      const sc = scrollerOf(m);
+      p.back = sc &amp;&amp; { sc, top: sc.scrollTop };
+      m.scrollIntoView({ block: 'center' });
+      p.shown = now;
+    }
+    if ((p.shown &amp;&amp; now - p.shown &gt;= PEEK_MS) || (!S.follow &amp;&amp; now - p.seen &gt;= PEEK_PASSIVE_MS)) {
+      p.done = true;
+      LOG('no player appeared there; going on:', outline(m));
+      if (p.back &amp;&amp; userScrollAt &lt; p.shown) p.back.sc.scrollTop = p.back.top; // back to where you were
+    }
+    return p.done;
+  };
+  const undrawnAfter = (start) =&gt; qsaChat('[data-message-has-presentation="true"]').filter(m =&gt;
+    m.getAttribute('data-message-role') !== 'user' &amp;&amp; undrawn(m) &amp;&amp;
+    (start === true ? msgTime(m) &gt; arrivalTs : follows(start, m)));
+  const undrawnAbove = (item) =&gt; {
+    const last = lastPlayedMsgId &amp;&amp; findMsg(lastPlayedMsgId);
+    const start = last || (sentMsg &amp;&amp; sentMsg.el &amp;&amp; sentMsg.el.isConnected ? sentMsg.el : null);
+    const node = groupNode(item.g);
+    if (!node || (!start &amp;&amp; !arrivalTs)) return false;
+    const after = start ? (n) =&gt; follows(start, n) : (n) =&gt; msgTime(n) &gt; arrivalTs;
+    const between = (n) =&gt; after(n) &amp;&amp; follows(n, node);
+    // An attachment not drawn yet, or a clip already drawn but not queued yet (still settling).
+    const box = qsaChat('[data-message-has-presentation="true"]').find(m =&gt; between(m) &amp;&amp; undrawn(m) &amp;&amp; !peeks.get(peekKey(m))?.done);
+    if (box) return !peek(box);
+    if (!collect(false).some(g =&gt; pickTarget(g) &amp;&amp; !queuedNodes.has(groupNode(g)) &amp;&amp; between(groupNode(g)))) return false;
+    item.settleSince = item.settleSince || Date.now();
+    return Date.now() - item.settleSince &lt; SETTLE_MAX_MS;
+  };
+
+  const enqueue = (item) =&gt; {
+    let i = queue.length;
+    while (i &gt; 0 &amp;&amp; playsBefore(item, queue[i - 1])) i--;
+    queue.splice(i, 0, item);
+    return i;
+  };
+
+  const pump = () =&gt; {
+    clearTimeout(pumpTimer);
+    if (current || !queue.length || !S.enabled) return;
+    const wait = GAP_MS - (Date.now() - lastEndAt);
+    if (wait &gt; 0) { pumpTimer = setTimeout(pump, wait); return; }
+    const item = queue[0];
+    if (!refresh(item)) {
+      // Scrolled far away, the page removes the player. Wait for it to come back (up to 60s).
+      item.missingSince = item.missingSince || Date.now();
+      if (Date.now() - item.missingSince &gt; MISSING_MAX_MS || !armed()) {
+        return cancelQueue('the next clip stayed off the page');
+      }
+      if (!item.missingLogged) { item.missingLogged = true; LOG('next clip is off the page; waiting for it to come back'); }
+      pumpTimer = setTimeout(pump, 1000);
+      return;
+    }
+    if (undrawnAbove(item)) {
+      item.holdSince = item.holdSince || Date.now();
+      if (Date.now() - item.holdSince &lt;= MISSING_MAX_MS) {
+        if (!item.holdLogged) { item.holdLogged = true; LOG('something above the next clip is not drawn yet (an earlier clip?); waiting'); }
+        pumpTimer = setTimeout(pump, 400);
+        return;
+      }
+      LOG('gave up waiting for the part above; playing on');
+    }
+    queue.shift();
+    if (item.msgId) lastPlayedMsgId = item.msgId;
+    play(item);
+  };
+
+  // The page may have re-drawn the player since it was queued (e.g. while you scrolled):
+  // clicking the old, detached button would do nothing. Find the same clip again by its key.
+  const refresh = (item) =&gt; {
+    if (item.target.isConnected) return true;
+    if (!item.key) return false;
+    for (const g of collect(true)) {
+      const t = pickTarget(g);
+      if (t &amp;&amp; keyOf(g, t) === item.key) {
+        // A freshly drawn message may not have its play button yet: wait until it settles.
+        if (!isStable(g)) return false;
+        LOG('player was re-drawn; using the new one');
+        item.g = g;
+        item.target = t;
+        return true;
+      }
+    }
+    return false;
+  };
+
+  const trigger = (target) =&gt; {
+    if (target.tagName === 'AUDIO') target.play()?.catch(err =&gt; WARN('play() blocked:', err.name));
+    else target.click();
+  };
+
+  const play = (item) =&gt; {
+    const { g, target } = item;
+    forget([g], 'playing');
+    baseline.add(target);
+    if (item.key) { playedKeys.add(item.key); savePlayed(); }
+    playedThisArm++;
+    const dialogsBefore = countDialogs();
+    setFocus(item);
+    current = { item, timers: [], mediaId: null, retried: false, checks: 0, fallback: 0,
+      startedAt: Date.now(), ui0: uiState(item) };
+    LOG(`autoplay clip #${playedThisArm} →`, target.tagName === 'AUDIO' ? '&lt;audio&gt;.play()' : `click ${describe(target)}`);
+    if (g.video) return playVideo(item);
+    LOG('player DOM:', (g.ctx || target).outerHTML.slice(0, 1500));
+    trigger(target); // sets current.mediaId synchronously when the page calls play()
+    current?.timers.push(setTimeout(() =&gt; checkStarted(dialogsBefore), START_CHECK_MS));
+  };
+
+  // ---- videos: open the viewer, play once, close ------------------------
+  const viewerVideos = () =&gt; qsa(VIEWER).flatMap(d =&gt; [...d.querySelectorAll('video')]);
+  const closeButtonOf = (v) =&gt; {
+    const d = v.closest(VIEWER);
+    return d &amp;&amp; [...d.querySelectorAll('button,[role="button"]')].find(b =&gt;
+      /^(?:閉じる|close)$/i.test(norm(b.getAttribute('aria-label') || b.textContent)));
+  };
+
+  const playVideo = (item) =&gt; {
+    const vc = current.video = {
+      v: null, before: new Set(viewerVideos()), openedAt: 0, startedAt: 0, last: 0, src: '',
+      focusBack: isComposer(document.activeElement) ? document.activeElement : null, cleanup: () =&gt; {},
+    };
+    trigger(item.target);
+    const t0 = Date.now();
+    const find = () =&gt; {
+      if (!current || current.item !== item) return;
+      const vids = viewerVideos().filter(x =&gt; !vc.before.has(x));
+      const v = vids.find(x =&gt; !x.muted) || vids[0];
+      if (!v) {
+        if (Date.now() - t0 &gt; VIEWER_OPEN_MS) { WARN('the video viewer did not open'); return finish('viewer did not open'); }
+        current.timers.push(setTimeout(find, 200));
+        return;
+      }
+      watchVideo(item, v);
+    };
+    current.timers.push(setTimeout(find, 150));
+  };
+
+  const watchVideo = (item, v) =&gt; {
+    const vc = current.video;
+    vc.v = v;
+    vc.loop = v.loop;
+    vc.openedAt = Date.now();
+    vc.src = v.currentSrc || v.getAttribute('src') || '';
+    v.loop = false; // the viewer loops: play it once
+    LOG('video viewer opened; playing it once');
+    const onEnded = () =&gt; { if (current &amp;&amp; current.item === item) closeVideo('ended'); };
+    const onTime = () =&gt; {
+      if (v.currentTime &gt; 0 &amp;&amp; !vc.startedAt) vc.startedAt = Date.now();
+      if (v.currentTime + 0.3 &lt; vc.last &amp;&amp; current &amp;&amp; current.item === item) return closeVideo('ended'); // looped anyway
+      vc.last = v.currentTime;
+    };
+    v.addEventListener('ended', onEnded);
+    v.addEventListener('timeupdate', onTime);
+    vc.cleanup = () =&gt; { v.removeEventListener('ended', onEnded); v.removeEventListener('timeupdate', onTime); };
+    const poll = () =&gt; {
+      if (!current || current.item !== item) return;
+      if (!v.isConnected || !v.closest(VIEWER)) return cancelQueue('you closed the video');
+      const src = v.currentSrc || v.getAttribute('src') || '';
+      if (vc.src &amp;&amp; src &amp;&amp; src !== vc.src) return cancelQueue('you moved to another video');
+      if (viewerVideos().some(x =&gt; x !== v &amp;&amp; !vc.before.has(x) &amp;&amp; !x.paused &amp;&amp; !x.muted)) {
+        return cancelQueue('you moved to another video');
+      }
+      if (v.paused &amp;&amp; !v.ended &amp;&amp; vc.startedAt) return cancelQueue('playback was stopped');
+      if (!vc.startedAt &amp;&amp; Date.now() - vc.openedAt &gt; VIDEO_START_MS) return closeVideo('the video did not start');
+      const sec = Number.isFinite(v.duration) &amp;&amp; v.duration &gt; 0 ? v.duration : item.durationSec;
+      if (sec &amp;&amp; vc.startedAt &amp;&amp; Date.now() - vc.startedAt &gt; sec * 1000 + 4000) return closeVideo('timeout');
+      current.timers.push(setTimeout(poll, 300));
+    };
+    current.timers.push(setTimeout(poll, 300));
+  };
+
+  // We stop watching the video (you took over / queue cleared): leave the viewer as Muse made it.
+  const releaseVideo = (vc) =&gt; {
+    vc.cleanup();
+    if (vc.v &amp;&amp; vc.loop !== undefined) vc.v.loop = vc.loop;
+  };
+
+  const closeVideo = (why) =&gt; {
+    const vc = current.video;
+    const v = vc.v;
+    vc.cleanup();
+    vc.done = true;
+    try { v.pause(); } catch {}
+    const btn = closeButtonOf(v);
+    if (btn) btn.click();
+    else (v.closest(VIEWER) || document).dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true }));
+    // The viewer gives focus back to the thumbnail; put it back in the message box you were typing in.
+    if (vc.focusBack) {
+      const back = vc.focusBack;
+      setTimeout(() =&gt; {
+        const a = document.activeElement;
+        if (back.isConnected &amp;&amp; (!a || a === document.body || a.closest?.(VIDEO_MARK))) back.focus();
+      }, 400);
+    }
+    finish(why);
+  };
+
+  // Label of the clicked button + player text: changes when the page starts loading/playing
+  // ("再生" -&gt; "一時停止", "0:00" -&gt; "0:01").
+  const uiState = (item) =&gt; labelOf(item.target) + '|' + groupText(item.g);
+
+  const checkStarted = (dialogsBefore) =&gt; {
+    if (!current) return;
+    if (countDialogs() &gt; dialogsBefore) {
+      WARN('a dialog/panel opened after the click: probably not the play button. ' +
+        'Press Alt+Shift+A, find the real play button and set its selector in the extension popup.');
+      cancelQueue('wrong button');
+      return;
+    }
+    if (current.mediaId != null) return; // started; wait for "ended"
+    current.checks++;
+    const changed = uiState(current.item) !== current.ui0;
+    // Give the page time to fetch the clip (about 4.5s), longer when the player reacted.
+    if (current.checks &lt; 3 || (changed &amp;&amp; current.checks &lt; 6)) {
+      current.timers.push(setTimeout(() =&gt; checkStarted(dialogsBefore), START_CHECK_MS));
+      return;
+    }
+    if (!changed &amp;&amp; mediaHookSeen &amp;&amp; !current.retried) {
+      // The player did not react at all and nothing plays: click once more.
+      current.retried = true;
+      current.checks = 0;
+      LOG('clip did not start; retrying once');
+      trigger(current.item.target);
+      current.timers.push(setTimeout(() =&gt; checkStarted(dialogsBefore), START_CHECK_MS));
+      return;
+    }
+    // No playback events at all: go by the length shown on the player.
+    const sec = current.item.durationSec;
+    const waited = Date.now() - current.startedAt;
+    const wait = sec != null ? sec * 1000 + 800 - waited : FALLBACK_MS;
+    LOG(`no playback event; moving on in ${Math.round(Math.max(300, wait) / 100) / 10}s`,
+      sec != null ? `(shown length ${sec}s)` : '(length unknown)');
+    current.fallback = setTimeout(() =&gt; finish('timer'), Math.max(300, wait));
+    current.timers.push(current.fallback);
+  };
+
+  const setMaxWait = (durationSec) =&gt; {
+    if (!current || current.maxWaitSet || !durationSec) return;
+    current.maxWaitSet = true;
+    current.timers.push(setTimeout(() =&gt; finish('timeout'), durationSec * 1000 + 4000));
+  };
+
+  const finish = (why) =&gt; {
+    if (!current) return;
+    current.timers.forEach(clearTimeout);
+    LOG(`clip #${playedThisArm} done (${why})`, queue.length ? `, ${queue.length} left` : '');
+    current = null;
+    lastEndAt = Date.now();
+    clearTimeout(focusClearTimer);
+    focusClearTimer = setTimeout(clearFocus, FOCUS_CLEAR_MS);
+    pump();
+    if (!queue.length) setTimeout(() =&gt; schedule(0), DONE_QUIET_MS + 100);
+  };
+
+  function cancelQueue(why) {
+    if (!current &amp;&amp; !queue.length) return;
+    LOG(`queue cleared: ${why}`, `(${queue.length} unplayed)`);
+    forget(queue.map(i =&gt; i.g), 'queue cleared');
+    if (current) current.timers.forEach(clearTimeout);
+    if (current?.video &amp;&amp; !current.video.done) releaseVideo(current.video);
+    clearFocus();
+    current = null;
+    queue = [];
+    clearTimeout(pumpTimer);
+    lastEndAt = Date.now();
+  }
+
+  // Playback events from main.js (page world).
+  document.addEventListener('muse-voice-autoplay-media', (e) =&gt; {
+    let m;
+    try { m = JSON.parse(e.detail); } catch { return; }
+    mediaHookSeen = true;
+    if (!current || current.video) return;
+    if (current.mediaId == null) {
+      if (m.type === 'play' || m.type === 'playing') {
+        current.mediaId = m.id;
+        clearTimeout(current.fallback); // real end events from now on
+        setMaxWait(m.duration);
+      }
+      return;
+    }
+    if (m.id !== current.mediaId) {
+      if (m.type === 'play') cancelQueue('another audio started');
+      return;
+    }
+    if (m.type === 'ended' || (m.type === 'pause' &amp;&amp; m.ended)) finish('ended');
+    // A player that left the page (scrolled away / re-drawn) is not you pressing stop.
+    else if (m.type === 'pause' &amp;&amp; !current.item.target.isConnected) finish('player left the page');
+    else if (m.type === 'pause') cancelQueue('playback was stopped');
+    else if (m.type === 'playing') setMaxWait(m.duration);
+  });
+
+  // ---- diagnostics: Alt+Shift+A ----------------------------------------
+  function dump() {
+    const seen = new Set();
+    let n = 0;
+    for (const el of qsa('audio,' + BTN_SEL)) {
+      const ctx = playerContainer(el);
+      if (!ctx || seen.has(ctx)) continue;
+      seen.add(ctx);
+      n++;
+      console.groupCollapsed(`${TAG} player candidate #${n}`);
+      console.log(ctx);
+      console.log(ctx.outerHTML.slice(0, 4000));
+      ctx.querySelectorAll(BTN_SEL).forEach(b =&gt;
+        console.log('button', describe(b), 'score', buttonScore(b), 'selector guess:', selectorGuess(b)));
+      console.groupEnd();
+    }
+    LOG(`dump: ${n} player-like container(s). state:`, {
+      enabled: S.enabled, playSelector: S.playSelector || '(heuristic)',
+      armed: armed(), armedForSec: armed() ? Math.round((armedUntil - Date.now()) / 1000) : 0,
+      playing: !!current, queued: queue.length, playedThisMessage: playedThisArm,
+      playbackEventsSeen: mediaHookSeen,
+    });
+  }
+
+  // ---- settings &amp; start ---------------------------------------------------
+  const applySettings = (v) =&gt; {
+    S.enabled = v.enabled !== false;
+    S.video = v.video !== false;
+    S.follow = v.follow !== false;
+    S.unprompted = v.unprompted !== false;
+    if (!S.follow) clearFocus();
+    S.playSelector = typeof v.playSelector === 'string' ? v.playSelector.trim() : '';
+    if (S.playSelector) {
+      try { document.querySelector(S.playSelector); } catch {
+        WARN('invalid selector ignored:', S.playSelector);
+        S.playSelector = '';
+      }
+    }
+    if (!S.enabled) { cancelQueue('turned off'); disarm('turned off'); }
+    LOG(S.enabled ? 'on' : 'off', S.video ? '(videos too)' : '(no videos)', S.follow ? '(frames the playing clip)' : '', S.unprompted ? '(also messages you did not ask for)' : '', S.playSelector ? `selector: ${S.playSelector}` : '(heuristic mode)');
+  };
+
+  const start = () =&gt; {
+    new MutationObserver(() =&gt; { schedule(); scheduleArrivals(); }).observe(document.documentElement, {
+      childList: true, subtree: true, characterData: true,
+      attributes: true, attributeFilter: ['class', 'style', 'hidden', 'src', 'href', 'aria-label', 'disabled'],
+    });
+    document.addEventListener('visibilitychange', () =&gt; schedule());
+    LOG('v0.11.1 watching (arms after you send a message, or when a new message arrives; Alt+Shift+A dumps player DOM)');
+  };
+
+  const store = typeof chrome !== 'undefined' &amp;&amp; chrome.storage &amp;&amp; chrome.storage.local;
+  if (store) {
+    store.get({ enabled: true, video: true, follow: true, unprompted: true, playSelector: '' }, (v) =&gt; { applySettings(v); start(); });
+    chrome.storage.onChanged.addListener((changes, area) =&gt; {
+      if (area !== 'local') return;
+      store.get({ enabled: true, video: true, follow: true, unprompted: true, playSelector: '' }, applySettings);
+    });
+  } else {
+    applySettings(window.__museVoiceAutoplayTestSettings || {});
+    start();
+    // test hook for the mock page only (no chrome.storage there)
+    window.__museVoiceAutoplaySetEnabled = (on, video = true, follow = true, unprompted = true) =&gt; applySettings({ enabled: on, video, follow, unprompted });
+    window.__museVoiceAutoplayDebug = { collect, groupNode, strongSignal, byDocOrder };
+  }
+})();
+
+  };
+
+  // ---- settings button and panel (in a shadow root, apart from the page's styles) ----
+  const CSS_TEXT = `
+    * { box-sizing: border-box; }
+    .tab { position: fixed; right: 0; z-index: 2147483646; width: 34px; height: 44px; padding: 0; border: 0;
+      border-radius: 12px 0 0 12px; background: #0a6cff; color: #fff; font: 18px/44px sans-serif; opacity: .55; touch-action: none; }
+    .tab.off { background: #777; }
+    .panel { position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 2147483647; max-width: 420px; margin: 0 auto;
+      max-height: 80vh; overflow: auto; padding: 16px; border-radius: 16px; background: #fff; color: #222;
+      font: 15px/1.5 system-ui, sans-serif; box-shadow: 0 6px 30px rgba(0, 0, 0, .35); }
+    .panel[hidden] { display: none; }
+    h1 { margin: 0 0 8px; font-size: 16px; }
+    label { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+    label.main { font-weight: 600; }
+    label.sub { margin-left: 14px; }
+    label.dim { color: #aaa; }
+    input { width: 22px; height: 22px; flex: none; }
+    .row { display: flex; gap: 8px; margin-top: 10px; }
+    .row button { flex: 1; min-height: 44px; border: 0; border-radius: 10px; background: #e9e9ee; color: #222; font: inherit; }
+    .row button.primary { background: #0a6cff; color: #fff; }`;
+  const make = (tag, cls, txt) =&gt; {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (txt) el.textContent = txt;
+    return el;
+  };
+  const buildUi = () =&gt; {
+    const host = make('div');
+    host.id = 'muse-voice-autoplay-mobile';
+    const root = host.attachShadow({ mode: 'open' });
+    const sheet = new CSSStyleSheet(); // not a &lt;style&gt;: the page's security policy may block that
+    sheet.replaceSync(CSS_TEXT);
+    root.adoptedStyleSheets = [sheet];
+
+    const tab = make('button', 'tab', '♪');
+    tab.setAttribute('aria-label', 'Muse Voice Autoplay の設定');
+    const panel = make('div', 'panel');
+    panel.hidden = true;
+    panel.append(make('h1', '', 'Muse Voice Autoplay 0.11.1'));
+
+    const value = (k) =&gt; ({ ...DEFAULTS, ...settings })[k] !== false;
+    const subs = [];
+    const paint = () =&gt; {
+      tab.classList.toggle('off', !value('enabled'));
+      subs.forEach(l =&gt; l.classList.toggle('dim', !value('enabled')));
+    };
+    for (const [key, label] of [['enabled', '自動再生をオンにする'], ['video', '動画も自動再生する'],
+      ['unprompted', '送っていない返事も鳴らす'], ['follow', '再生中の音声・動画を青枠で囲む']]) {
+      const l = make('label', key === 'enabled' ? 'main' : 'sub');
+      const c = make('input');
+      c.type = 'checkbox';
+      c.checked = value(key);
+      c.onchange = () =&gt; { chrome.storage.local.set({ [key]: c.checked }); paint(); };
+      l.append(c, label);
+      if (key !== 'enabled') subs.push(l);
+      panel.append(l);
+    }
+
+    const row = make('div', 'row');
+    const copy = make('button', '', 'ログをコピー');
+    copy.onclick = async () =&gt; {
+      try { await navigator.clipboard.writeText(lines.join('\n')); copy.textContent = 'コピーした'; }
+      catch { copy.textContent = 'コピーできない'; }
+      setTimeout(() =&gt; { copy.textContent = 'ログをコピー'; }, 2000);
+    };
+    const close = make('button', 'primary', '閉じる');
+    close.onclick = () =&gt; { panel.hidden = true; };
+    row.append(copy, close);
+    panel.append(row);
+
+    // Drag the tab up or down when it covers something; a tap opens the panel.
+    const place = (y) =&gt; { tab.style.top = Math.max(60, Math.min(innerHeight - 120, y)) + 'px'; };
+    place(Number.isFinite(settings.tabY) ? settings.tabY : innerHeight * 0.35);
+    let drag = null;
+    tab.onpointerdown = (e) =&gt; { drag = { y: e.clientY, top: tab.offsetTop, moved: false }; tab.setPointerCapture(e.pointerId); };
+    tab.onpointermove = (e) =&gt; {
+      if (!drag) return;
+      if (Math.abs(e.clientY - drag.y) &gt; 8) drag.moved = true;
+      if (drag.moved) place(drag.top + e.clientY - drag.y);
+    };
+    tab.onpointercancel = () =&gt; { drag = null; };
+    tab.onpointerup = () =&gt; {
+      if (drag &amp;&amp; drag.moved) {
+        settings.tabY = tab.offsetTop;
+        try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch {}
+      }
+    };
+    tab.onclick = () =&gt; {
+      const moved = drag &amp;&amp; drag.moved;
+      drag = null;
+      if (!moved) panel.hidden = !panel.hidden;
+    };
+
+    root.append(tab, panel);
+    paint();
+    const show = () =&gt; { if (!host.isConnected &amp;&amp; document.body) document.body.append(host); };
+    show();
+    setInterval(show, 1500); // the page may redraw itself and drop the button
+  };
+
+  const boot = () =&gt; { runContent(); buildUi(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
+})();
+</textarea>
+      <p class="sub">コピーのボタンも効かないときは、ZIP に入っている <code>script.txt</code> を開いて、全部選んでコピーしてください。</p>
+      <ol>
+        <li>Firefox のメニュー（︙）から拡張機能の Tampermonkey を開きます。</li>
+        <li>「新規スクリプトを追加」を選びます（「ダッシュボード」の中の「＋」でも同じです）。</li>
+        <li>編集画面に最初から入っている文字を<strong>全部消します</strong>。</li>
+        <li>コピーしたスクリプトを貼り付けて、保存します（「ファイル」→「保存」）。</li>
+      </ol>
+      <p class="ok">一番上の行が <code>// ==UserScript==</code>、一番下の行が <code>})();</code> なら、最後まで貼れています。</p>
+    </details>
+  </section>
+
+  <section class="step">
+    <h3>4. Muse を開く</h3>
+    <ol>
+      <li>Firefox で <a href="https://muse.ai/">muse.ai</a> を開いてログインします。開いていたら再読み込みします。</li>
+      <li>画面の右端に青い「♪」ボタンが出るのを確かめます。</li>
+      <li>10秒ほど待ってから、音声つきの返事を頼みます。</li>
+    </ol>
+    <p class="ok">返事が届いて、触らなくても音声が鳴れば成功です。</p>
+  </section>
+
+  <h2>設定</h2>
+  <p>右端の「♪」を押すと開きます。最初は全部オンです。「♪」が邪魔なときは、上下に動かせます。</p>
+  <ul>
+    <li><strong>自動再生をオンにする</strong>：全体のスイッチです。オフにすると「♪」が灰色になります。</li>
+    <li><strong>動画も自動再生する</strong>：動画を大きく表示して1回再生し、終わったら閉じます。</li>
+    <li><strong>送っていない返事も鳴らす</strong>：予約メッセージなど、自分が送らずに届いた返事も再生します。</li>
+    <li><strong>再生中の音声・動画を青枠で囲む</strong>：画面の外にあれば、そこまで動かします。</li>
+  </ul>
+
+  <h2>知っておいてほしいこと</h2>
+  <ul>
+    <li>返事を待つ間は、muse.ai を画面に出したままにしてください。画面が消えたり別のアプリに切り替えたりすると、再生は始まりません。戻ると再生が始まります。</li>
+    <li>muse.ai を開いてすぐ（約8秒）は準備中です。少し待ってから送ってください。</li>
+    <li>再生中に自分で音声を止めると、残りの音声は鳴りません。</li>
+    <li>まだ見えていない音声を確かめるために、画面が自動で動くことがあります。</li>
+    <li>再生中に入力欄で Enter を押すと、残りの音声が止まることがあります。</li>
+  </ul>
+
+  <h2>うまく動かないとき</h2>
+  <dl>
+    <dt>「♪」が出ない</dt>
+    <dd>muse.ai を再読み込みします。それでも出なければ、Tampermonkey と「Muse Voice Autoplay（スマホ版）」がオンになっているか、手順3でスクリプトが入っているかを確かめてください。</dd>
+    <dt>「♪」は出るのに鳴らない</dt>
+    <dd>「♪」が灰色ならオフなので、押してオンにします。スマホの音量（メディア）も確かめてください。それでも鳴らなければ、Firefox で muse.ai のサイト設定を開き、音声の自動再生を許可してください。</dd>
+    <dt>それでもだめなとき</dt>
+    <dd>鳴らなかった直後に、再読み込みせずに「♪」→「ログをコピー」を押すと、動作の記録をコピーできます。不具合を知らせるときに付けてもらえると、原因を調べやすくなります。会話の本文は基本的に入りませんが、動画のファイル名などが入ることがあるので、送る前に中身を確かめてください。</dd>
+  </dl>
+
+  <h2>新しい版にする・やめる</h2>
+  <p>新しい版が出ると、Tampermonkey がときどき確認して更新します。すぐに新しくしたいときは、Firefox でもう一度手順3のボタンを押してください。今の版は「♪」の設定画面の一番上に出ます。</p>
+  <p>やめるときは、Tampermonkey のスクリプト一覧で「Muse Voice Autoplay（スマホ版）」を削除します。</p>
+
+  <h2>このスクリプトについて</h2>
+  <p>個人が作った非公式のスクリプトで、Muse や Meta とは関係ありません。muse.ai の中だけで動き、会話や設定を外部に送ることはありません。設定はブラウザの中に保存されます。新しい版の確認のために、Tampermonkey が配布元のサイトを見に行きます。</p>
+  <p>Muse の画面の作りが変わると、動かなくなることがあります。</p>
+  <p class="sub">配布元：<a href="https://ichinoji-maruichi.github.io/">マルイチソフト</a></p>
+</main>
+<script>
+  const box = document.getElementById('script');
+  const result = document.getElementById('result');
+  document.getElementById('copy').onclick = async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(box.value); ok = true; } catch {
+      // a page opened from a file may not be allowed to use the clipboard directly
+      box.focus();
+      box.setSelectionRange(0, box.value.length);
+      try { ok = document.execCommand('copy'); } catch {}
+    }
+    result.textContent = ok ? 'コピーしました。下の順番で貼り付けてください。'
+      : 'コピーできませんでした。ZIP に入っている script.txt を開いてコピーしてください。';
+  };
+</script>
+</body>
+</html>
