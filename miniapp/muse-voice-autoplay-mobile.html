@@ -2,6 +2,19 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NGT91CXKBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NGT91CXKBG');
+  // clicks on the install button and the ZIP, as on the top page (event tool_download)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href$=".zip"], a[href$=".user.js"]');
+    if (!a) return;
+    gtag('event', 'tool_download', { tool_name: a.href.split('/').pop().replace(/\.zip$/, ''), link_url: a.href });
+  });
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muse Voice Autoplay スマホ版 手順書</title>
 <style>
@@ -1361,6 +1374,7 @@
       </ol>
       <p class="ok">一番上の行が <code>// ==UserScript==</code>、一番下の行が <code>})();</code> なら、最後まで貼れています。</p>
     </details>
+    <p class="sub">ZIP でほしいとき：<a href="https://ichinoji-maruichi.github.io/miniapp/muse-voice-autoplay-mobile.zip">手順書とスクリプトをまとめてダウンロード</a></p>
   </section>
 
   <section class="step">
@@ -1409,6 +1423,7 @@
   <p>個人が作った非公式のスクリプトで、Muse や Meta とは関係ありません。muse.ai の中だけで動き、会話や設定を外部に送ることはありません。設定はブラウザの中に保存されます。新しい版の確認のために、Tampermonkey が配布元のサイトを見に行きます。</p>
   <p>Muse の画面の作りが変わると、動かなくなることがあります。</p>
   <p class="sub">配布元：<a href="https://ichinoji-maruichi.github.io/">マルイチソフト</a></p>
+  <p class="sub">この手順書のページでは、アクセス解析のため Google アナリティクスを使用しています（Cookie を利用した匿名のデータ収集）。スクリプトには入っていません。</p>
 </main>
 <script>
   const box = document.getElementById('script');
